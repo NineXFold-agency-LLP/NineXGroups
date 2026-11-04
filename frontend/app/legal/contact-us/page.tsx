@@ -10,17 +10,16 @@ import Toast, { ToastType } from "@/components/ui/toast";
 import { CONTACT } from "@/lib/contact";
 
 export default function ContactUsPage() {
-  const [contact, setContact] = useState(CONTACT);
+  const [contact, setContact] = useState({ address: CONTACT.address, email: CONTACT.email });
 
   useEffect(() => {
     fetch("/api/settings/contact")
       .then((r) => r.json())
       .then((data) => {
-        if (data && (data.address || data.email || data.phone)) {
+        if (data && (data.address || data.email)) {
           setContact({
             address: data.address ?? CONTACT.address,
             email: data.email ?? CONTACT.email,
-            phone: data.phone ?? CONTACT.phone,
           });
         }
       })
@@ -265,10 +264,11 @@ export default function ContactUsPage() {
                 <div className="flex items-center space-x-4 text-[#4B5563]">
                   <div className="w-10 h-10 rounded-full bg-[#E8F7FC] flex items-center justify-center text-[#00A8E8] shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.5a2 2 0 012 2v2M3 5v12a2 2 0 002 2h14a2 2 0 002-2V5M7 5h10M12 19l4-4m0 0l4-4m-4 4V9" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
-                  <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="hover:text-[#00A8E8] transition-colors">{contact.phone}</a>
+                  <span>NineXGroup LLC, 201 3rd Street NW, Albuquerque, NM 87102, USA</span>
                 </div>
               </motion.div>
             </motion.div>
