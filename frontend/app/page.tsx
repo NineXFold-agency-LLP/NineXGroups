@@ -13,7 +13,7 @@ export default function NinexFoldPage() {
       <HeroSection />
       <ReportSection />
       <BrandsShowcase />
-      <FounderNoteSection />
+      {/* <FounderNoteSection /> */}
       <WhatWeDoSection />
       <NineXKiwiHomepageSection />
       <CareerSection />
