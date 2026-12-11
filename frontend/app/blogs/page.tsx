@@ -176,7 +176,6 @@ export default function BlogsPage() {
           )}
         </div>
       </main>
-      <Footer />
     </>
   );
 }

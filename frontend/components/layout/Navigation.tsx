@@ -3,12 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { buttonHover, buttonTap } from "@/animations";
-import type { BlogPost } from "@/types/blog";
-
 
 interface NavigationItem {
   label: string;
@@ -339,7 +336,7 @@ const navigationItems: NavigationItem[] = [
           { label: "Research Reports", href: "/insights/research" },
           { label: "Industry Reports", href: "/insights/industry" },
           { label: "Case Studies", href: "/insights/case-studies" },
-          { label: "Blog & Articles", href: "/blogs" },
+          // { label: "Blog & Articles", href: "/blogs" },
           { label: "Whitepapers", href: "/insights/whitepapers" },
           { label: "Videos & Webinars", href: "/insights/videos" },
           { label: "Newsletter", href: "/insights/newsletter" },
@@ -390,7 +387,7 @@ const navigationItems: NavigationItem[] = [
   },
 
   // ================= STATIC =================
-  { label: "Blogs", href: "/blogs" },
+  // { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/legal/contact-us" },
 ];
 
@@ -409,25 +406,8 @@ export default function Navigation() {
     child: number;
   } | null>(null);
   const [level3Items, setLevel3Items] = useState<NavigationItem[] | null>(null);
-  const [navBlogs, setNavBlogs] = useState<BlogPost[] | null>(null);
 
   const dropdownRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  // Optimistic fetch: load first 2 blogs for nav cards (runs once on mount)
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/blogs")
-      .then((r) => r.json())
-      .then((data) => {
-        if (cancelled || !Array.isArray(data)) return;
-        setNavBlogs(data.slice(0, 2));
-      })
-      .catch(() => { })
-      .finally(() => { });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const handleOpenDropdown = (index: number, item: NavigationItem) => {
     setOpenDropdownIndex(index);
@@ -843,7 +823,7 @@ export default function Navigation() {
                                     </div>
                                   )}
                               </div>
-                              {/* Column 3: Sub-Sub Categories + Blogs card */}
+                              {/* Column 3: Sub-Sub Categories */}
                               <div className="flex-1 p-6 flex flex-col">
                                 {level3Items ? (
                                   level3Items.map((item, index) => (
@@ -862,93 +842,6 @@ export default function Navigation() {
                                 ) : (
                                   <div className="text-sm text-gray-400" />
                                 )}
-                                {/* Blogs section: title + 2 cards */}
-                                <div className="mt-4 flex flex-col gap-3">
-                                  <Link
-                                    href="/blogs"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setOpenDropdownIndex(null);
-                                    }}
-                                    className="block"
-                                  >
-                                    <p className="font-semibold text-[#0A0A0A] hover:text-[#1959FA] transition-colors">
-                                      Blogs
-                                    </p>
-                                    <p className="text-xs text-gray-500 mt-0.5">
-                                      Insights and updates
-                                    </p>
-                                  </Link>
-                                  <div className="grid grid-cols-1 gap-2">
-                                    {navBlogs === null ? (
-                                      /* Optimistic placeholders while loading */
-                                      [1, 2].map((i) => (
-                                        <div
-                                          key={i}
-                                          className="flex gap-3 p-3 rounded-xl border border-[#E5E7EB] bg-white animate-pulse"
-                                        >
-                                          <div className="w-16 h-16 rounded-lg bg-slate-200 shrink-0" />
-                                          <div className="flex-1 min-w-0 space-y-2">
-                                            <div className="h-3.5 bg-slate-200 rounded w-4/5" />
-                                            <div className="h-3 bg-slate-100 rounded w-full" />
-                                          </div>
-                                        </div>
-                                      ))
-                                    ) : navBlogs.length > 0 ? (
-                                      navBlogs.map((blog) => (
-                                        <Link
-                                          key={blog.slug}
-                                          href={`/blogs/${blog.slug}`}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            setOpenDropdownIndex(null);
-                                          }}
-                                          className="flex gap-3 p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#1959FA]/30 hover:shadow-md transition-all group"
-                                        >
-                                          <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-slate-100 shrink-0">
-                                            {blog.coverImageUrl ? (
-                                              <Image
-                                                src={blog.coverImageUrl}
-                                                alt=""
-                                                fill
-                                                className="object-cover group-hover:scale-105 transition-transform"
-                                                sizes="64px"
-                                                unoptimized
-                                              />
-                                            ) : (
-                                              <div className="absolute inset-0 flex items-center justify-center text-slate-300">
-                                                <span className="text-xs">
-                                                  No image
-                                                </span>
-                                              </div>
-                                            )}
-                                          </div>
-                                          <div className="flex-1 min-w-0">
-                                            <p className="font-medium text-sm text-[#0A0A0A] group-hover:text-[#1959FA] transition-colors line-clamp-1">
-                                              {blog.title}
-                                            </p>
-                                            <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">
-                                              {blog.excerpt || "Read more"}
-                                            </p>
-                                          </div>
-                                        </Link>
-                                      ))
-                                    ) : (
-                                      <Link
-                                        href="/blogs"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setOpenDropdownIndex(null);
-                                        }}
-                                        className="flex gap-3 p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#1959FA]/30 hover:shadow-md transition-all"
-                                      >
-                                        <p className="font-medium text-sm text-[#0A0A0A]">
-                                          View all posts
-                                        </p>
-                                      </Link>
-                                    )}
-                                  </div>
-                                </div>
                               </div>
                             </div>
                           </div>

@@ -306,9 +306,9 @@ export default function Footer() {
                 <li>
                   <NavLink href="/insights/case-studies">Case Studies</NavLink>
                 </li>
-                <li>
+                {/* <li>
                   <NavLink href="/blogs">Blog & Articles</NavLink>
-                </li>
+                </li> */}
                 <li>
                   <NavLink href="/insights/whitepapers">Whitepapers</NavLink>
                 </li>
