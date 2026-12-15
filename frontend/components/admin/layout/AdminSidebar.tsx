@@ -11,12 +11,14 @@ import {
   LogOut,
   User,
   FileText,
+  FolderKanban,
 } from "lucide-react";
 import { clearAdminAuth } from "@/lib/admin-auth";
 
 const menuItems = [
   { name: "Dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
   { name: "Blogs", icon: FileText, href: "/admin/blogs" },
+  { name: "Case Studies", icon: FolderKanban, href: "/admin/case-studies" },
   { name: "All Jobs", icon: Briefcase, href: "/admin/jobs" },
   { name: "Create Job", icon: PlusCircle, href: "/admin/jobs/create" },
   { name: "Settings", icon: Settings, href: "/admin/settings" },

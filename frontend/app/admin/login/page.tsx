@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { validateAdminCredentials, setAdminAuthenticated } from "@/lib/admin-auth";
+import { setAdminAuthenticated } from "@/lib/admin-auth";
+import { apiFetch } from "@/lib/api";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -11,7 +12,7 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -20,14 +21,17 @@ export default function AdminLoginPage() {
       setLoading(false);
       return;
     }
-    const valid = validateAdminCredentials(email, password);
-    if (valid) {
+    try {
+      await apiFetch("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      });
       setAdminAuthenticated();
       router.replace("/admin/dashboard");
-      return;
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Invalid email or password.");
+      setLoading(false);
     }
-    setError("Invalid email or password.");
-    setLoading(false);
   };
 
   return (

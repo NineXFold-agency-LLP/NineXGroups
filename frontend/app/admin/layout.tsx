@@ -22,10 +22,10 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isLoginPage) {
-      document.body.classList.add("admin-no-margin");
+      document.body.classList.add("admin-no-margin", "admin-shell");
     }
     return () => {
-      document.body.classList.remove("admin-no-margin");
+      document.body.classList.remove("admin-no-margin", "admin-shell");
     };
   }, [isLoginPage]);
 

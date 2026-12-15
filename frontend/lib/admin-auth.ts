@@ -1,12 +1,5 @@
 const ADMIN_AUTH_KEY = "admin_authenticated";
 
-export const ADMIN_EMAIL = "admin@ninex-group.com";
-export const ADMIN_PASSWORD = "admin123";
-
-export function validateAdminCredentials(email: string, password: string): boolean {
-  return email.trim().toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD;
-}
-
 export function setAdminAuthenticated(): void {
   if (typeof window !== "undefined") {
     sessionStorage.setItem(ADMIN_AUTH_KEY, "true");

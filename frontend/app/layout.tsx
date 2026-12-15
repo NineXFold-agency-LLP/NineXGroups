@@ -3,10 +3,7 @@ import "leaflet/dist/leaflet.css";
 import "lenis/dist/lenis.css";
 
 import LenisProvider from "@/components/LenisProvider";
-
-// IMPORT NAVBAR & FOOTER
-import Navigation from "@/components/layout/Navigation";
-import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 
 export const metadata = {
   title: "NineXgroup - Business Growth Simplified",
@@ -24,14 +21,7 @@ export default function RootLayout({
       <body className="pt-16 md:pt-[72px] overflow-x-hidden">
         <LenisProvider>
 
-          {/* FIXED NAVBAR */}
-          <Navigation />
-
-          {/* PAGE CONTENT */}
-          <main>{children}</main>
-
-          {/* FOOTER */}
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
 
         </LenisProvider>
       </body>
