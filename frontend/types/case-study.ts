@@ -8,6 +8,7 @@ export interface CaseStudy {
   _id?: string; title: string; slug: string; excerpt: string; clientName: string; clientDescriptor: string; industry: string;
   topics: string[]; serviceTags: string[]; coverImage?: CaseStudyImage; cardImage?: CaseStudyImage; heroPattern?: string;
   primaryResult?: CaseStudyResult; results: CaseStudyResult[]; overview: string; sections: CaseStudySection[]; contentBlocks: BlogContentBlock[];
+  thumbnailType?: "image" | "text"; thumbnailText?: string;
   pdf?: { url: string; fileName?: string; label?: string }; featured: boolean; displayOrder: number; published: boolean; seo?: CaseStudySeo;
   createdAt?: string; updatedAt?: string;
 }

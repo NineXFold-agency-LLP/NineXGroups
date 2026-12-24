@@ -8,5 +8,6 @@ import Footer from "@/components/layout/Footer";
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return <>{children}</>;
-  return <><Navigation /><main>{children}</main><Footer /></>;
+  const isCaseStudyDetail = /^\/insights\/case-studies\/[^/]+\/?$/.test(pathname);
+  return <><Navigation /><main>{children}</main>{!isCaseStudyDetail && <Footer />}</>;
 }

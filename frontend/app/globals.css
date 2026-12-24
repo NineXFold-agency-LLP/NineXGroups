@@ -339,6 +339,17 @@ section {
   padding: clamp(1.5rem, 3vw, 3rem);
   background: transparent;
   isolation: isolate;
+  transition: box-shadow 250ms ease;
+}
+
+.case-study-card:hover,
+.case-study-card:focus-visible {
+  box-shadow: 0 12px 30px rgba(10, 22, 51, .16);
+}
+
+.case-study-card:focus-visible {
+  outline: 2px solid #1959fa;
+  outline-offset: 4px;
 }
 
 .case-study-card-featured {
@@ -365,11 +376,19 @@ section {
 }
 
 .case-study-card-image {
-  z-index: -2;
-  object-fit: contain;
-  background: white;
-  transition: transform 900ms cubic-bezier(.2,.65,.2,1), filter 700ms ease;
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 500ms ease, filter 300ms ease;
 }
+
+.case-study-card-has-image {
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+
+.case-study-card-text { background: #fff; }
 
 .case-study-card-overlay {
   position: absolute;
@@ -384,9 +403,10 @@ section {
 
 .case-study-card:hover .case-study-card-overlay-image { background: rgba(7, 20, 47, .05); }
 
-.case-study-card:hover .case-study-card-image {
-  transform: scale(1.055);
-  filter: saturate(1.08);
+.case-study-card:hover .case-study-card-image,
+.case-study-card:focus-visible .case-study-card-image {
+  transform: scale(1.04);
+  filter: brightness(.96);
 }
 
 .case-reveal {
@@ -417,11 +437,15 @@ section {
   .case-study-grid { grid-template-columns: 1fr; }
   .case-study-card, .case-study-card-featured, .case-study-card-landscape { grid-column: auto; min-height: 360px; }
   .case-study-card-portrait { min-height: 500px; }
+  .case-study-card-has-image { min-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .case-reveal { animation: none; }
+  .case-study-card { transition: none; }
   .case-study-card-image { transition: none; }
+  .case-study-card:hover .case-study-card-image,
+  .case-study-card:focus-visible .case-study-card-image { transform: none; }
 }
 
 @layer base {

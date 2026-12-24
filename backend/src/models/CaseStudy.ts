@@ -16,6 +16,8 @@ const caseStudySchema = new Schema({
   serviceTags: { type: [String], default: [] },
   coverImage: imageSchema,
   cardImage: imageSchema,
+  thumbnailType: { type: String, enum: ["image", "text"], default: "image" },
+  thumbnailText: { type: String, default: "" },
   heroPattern: { type: String, default: "" },
   primaryResult: resultSchema,
   results: { type: [resultSchema], default: [] },
