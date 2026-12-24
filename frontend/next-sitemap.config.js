@@ -3,6 +3,7 @@ module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ninexgroup.co.in",
   generateRobotsTxt: true,
   generateIndexSitemap: false,
+  autoLastmod: false,
   sitemapSize: 50000,
   exclude: ["/admin", "/admin/*", "/api", "/api/*"],
   robotsTxtOptions: {

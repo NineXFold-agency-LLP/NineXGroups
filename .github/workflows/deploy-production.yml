@@ -1,5 +1,9 @@
 name: Deploy NineXGroups to DigitalOcean
 
+concurrency:
+  group: ninexgroups-production-deploy
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
   push:
@@ -28,6 +32,10 @@ jobs:
         run: |
           ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
             set -euo pipefail
+
+            # The release directory is shared by all runs, including manual deployments.
+            exec 9>/root/apps/ninexfold-deploy.lock
+            flock -x 9
 
             # Isolated from ninexhoomie: /root/apps/production is never touched.
             APPS_ROOT=/root/apps
@@ -61,6 +69,11 @@ jobs:
             git fetch origin main
             git checkout main
             git reset --hard origin/main
+
+            if [ ! -f "$RELEASE_DIR/frontend/package.json" ] || [ ! -f "$RELEASE_DIR/frontend/package-lock.json" ]; then
+              echo "Deployment aborted: frontend package files are missing from the checked-out release."
+              exit 1
+            fi
 
             echo "Carrying over .env from live release..."
             find "$LIVE_DIR/frontend" -maxdepth 1 -name ".env*" -exec cp {} "$RELEASE_DIR/frontend/" \; 2>/dev/null || true

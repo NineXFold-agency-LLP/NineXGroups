@@ -37,7 +37,7 @@ export default function PdfPages({ url }: { url: string }) {
           canvas.setAttribute("aria-label", `PDF page ${i} of ${pdf.numPages}`);
           const context = canvas.getContext("2d");
           if (!context) throw new Error("Canvas unavailable");
-          await page.render({ canvas, canvasContext: context, viewport: scaled }).promise;
+          await page.render({ canvasContext: context, viewport: scaled }).promise;
           pages.appendChild(canvas);
         }
         if (!cancelled) { host.replaceChildren(pages); setLoading(false); }
