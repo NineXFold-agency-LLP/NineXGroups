@@ -3,9 +3,9 @@ import ContactSection from "@/components/sections/ninexfoldSections/ContactSecti
 import HeroSection from "@/components/sections/ninexfoldSections/HeroSection";
 import ReportSection from "@/components/sections/ninexfoldSections/ReportSection";
 // import FounderNoteSection from "@/components/sections/ninexfoldSections/FounderNoteSection";
-import CareerSection from "@/components/sections/ninexfoldSections/CareerSection";
+// import CareerSection from "@/components/sections/ninexfoldSections/CareerSection";
 import BrandsShowcase from "@/components/sections/ninexfoldSections/BrandsShowcase";
-import NineXKiwiHomepageSection from "@/components/sections/ninexfoldSections/Ninexkiwihomepagesection";
+// import NineXKiwiHomepageSection from "@/components/sections/ninexfoldSections/Ninexkiwihomepagesection";
 
 export default function NinexFoldPage() {
   return (
@@ -15,8 +15,8 @@ export default function NinexFoldPage() {
       <BrandsShowcase />
       {/* <FounderNoteSection /> */}
       <WhatWeDoSection />
-      <NineXKiwiHomepageSection />
-      <CareerSection />
+      {/* <NineXKiwiHomepageSection /> */}
+      {/* <CareerSection /> */}
       <ContactSection />
     </div>
   );

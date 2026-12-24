@@ -21,7 +21,7 @@ interface NavigationItem {
   children?: NavigationItem[];
 }
 
-const navigationItems: NavigationItem[] = [
+export const navigationItems: NavigationItem[] = [
   // ================= WHO WE ARE =================
   {
     label: "Who We Are",

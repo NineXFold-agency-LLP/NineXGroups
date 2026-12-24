@@ -286,12 +286,7 @@ export default function Footer() {
                 <li>
                   <NavLink href="/careers/benefits">Benefits & Perks</NavLink>
                 </li>
-                <li>
-                  <NavLink href="/careers/leadership">Leadership Programs</NavLink>
-                </li>
-                <li>
-                  <NavLink href="/careers/campus">Campus / Freshers</NavLink>
-                </li>
+                
               </ul>
             </AccordionSection>
 
@@ -312,12 +307,7 @@ export default function Footer() {
                 <li>
                   <NavLink href="/insights/whitepapers">Whitepapers</NavLink>
                 </li>
-                <li>
-                  <NavLink href="/insights/videos">Videos & Webinars</NavLink>
-                </li>
-                <li>
-                  <NavLink href="/insights/newsletter">Newsletter</NavLink>
-                </li>
+                
               </ul>
             </AccordionSection>
           </div>

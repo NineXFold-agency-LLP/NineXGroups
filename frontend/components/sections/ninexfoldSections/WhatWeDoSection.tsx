@@ -1,160 +1,46 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { navigationItems } from '@/components/layout/Navigation';
 
-// ── Type Definitions ──
-interface IndustryCard {
+interface ServiceCard {
   title: string;
-  filter: 'hot' | 'core';
+  href: string;
+  filter: string;
   img: string;
-  cagr: string | null;
   desc: string;
   solutions: string[];
 }
 
-type FilterType = 'all' | 'core' | 'hot';
+type FilterType = string;
 
-// ── Data ──
-const ALL_DATA: IndustryCard[] = [
-  {
-    title: "AI & Automation",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=320&q=80",
-    cagr: "39.7% CAGR — $647B market by 2030",
-    desc: "Deploying intelligent automation and generative AI to transform enterprise operations and decision-making at scale.",
-    solutions: ["Generative AI Product Development","Hyperautomation & RPA Workflows","AI-Driven Analytics Platforms","LLM Integration & Fine-Tuning","Agentic AI Systems Design"]
-  },
-  {
-    title: "Digital Health & Biotech",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=320&q=80",
-    cagr: "13%+ CAGR — $573B market by 2030",
-    desc: "Revolutionizing patient care through telemedicine, AI diagnostics, and personalized medicine platforms.",
-    solutions: ["Telemedicine & Remote Patient Monitoring","AI Diagnostics & Medical Imaging","Health Data Interoperability (EHR/FHIR)","Genomics & Personalized Medicine","Digital Wellness & Wearables Integration"]
-  },
-  {
-    title: "Cybersecurity",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=320&q=80",
-    cagr: "Double-digit CAGR — fastest growing tech sector",
-    desc: "Protecting enterprises from evolving digital threats with zero-trust architecture and AI-powered cyber defense.",
-    solutions: ["Zero-Trust Security Architecture","AI-Powered Threat Detection & Response","Cloud Security & Compliance","Penetration Testing & Red Teaming","Identity & Access Management (IAM)"]
-  },
-  {
-    title: "E-Commerce & Retail Tech",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=320&q=80",
-    cagr: "$8.1T global e-commerce market by 2026",
-    desc: "Building intelligent commerce platforms that convert at scale with personalization, automation, and omnichannel reach.",
-    solutions: ["Headless Commerce Architecture","AI-Powered Product Recommendation","Omnichannel Retail Platforms","Conversion Rate Optimization (CRO)","Order Management & Fulfillment Systems"]
-  },
-  {
-    title: "EdTech & Digital Learning",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=320&q=80",
-    cagr: "11.88% CAGR — $490B market by 2029",
-    desc: "Building next-generation learning platforms that deliver personalized, scalable education for enterprises and institutions.",
-    solutions: ["LMS & Learning Platform Development","AI-Personalized Curriculum Design","Corporate Training Automation","Microlearning & Gamification Systems","Skills Assessment & Certification Tools"]
-  },
-  {
-    title: "Space & Deep Tech",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1446941611757-91d2c3bd3d45?auto=format&fit=crop&w=320&q=80",
-    cagr: "$1T+ industry by 2040 — fastest frontier",
-    desc: "Enabling businesses to leverage satellite technology, deep tech R&D, and aerospace-grade engineering capabilities.",
-    solutions: ["Satellite Data Analytics Platforms","IoT & Sensor Network Integration","Advanced Materials & Manufacturing Tech","Space-Grade Software Engineering","Defense & Dual-Use Technology Consulting"]
-  },
-  {
-    title: "Data Centers & Cloud Infra",
-    filter: "hot",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=320&q=80",
-    cagr: "28.9% revenue growth — #1 fastest US sector 2026",
-    desc: "Engineering hyperscale infrastructure and cloud-native architectures that power the next generation of digital businesses.",
-    solutions: ["Hyperscale Data Center Strategy","Multi-Cloud Architecture Design","Edge Computing & CDN Optimization","Infrastructure-as-Code (IaC)","Green Data Center & Sustainability Tech"]
-  },
-  {
-    title: "Farm Equipment",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Modernizing agriculture with advanced machinery and smart farming solutions.",
-    solutions: ["Precision Agriculture Platforms","Equipment Telemetry & Predictive Maintenance","Farm Management Software","IoT in Agriculture","Supply Chain Traceability"]
-  },
-  {
-    title: "Financial Services",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Transforming banking, fintech, and investment platforms for the digital age.",
-    solutions: ["Digital Banking & Payments","Fintech App Development","Blockchain & Distributed Ledger","Risk Management & Compliance","Customer Data Analytics"]
-  },
-  {
-    title: "Technology Services",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Providing cutting-edge IT consulting, cloud, and software development solutions.",
-    solutions: ["Cloud Migration & Management","Cybersecurity Solutions","Custom Software Development","IT Consulting & Strategy","AI & Machine Learning Integration"]
-  },
-  {
-    title: "Hospitality",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Elevating guest experiences in hotels, restaurants, and travel services.",
-    solutions: ["Booking & Reservation Systems","Guest Experience Platforms","Loyalty Program Management","Smart Hotel Solutions","Revenue Management Systems"]
-  },
-  {
-    title: "Logistics",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Optimizing supply chain, freight, and last-mile delivery operations.",
-    solutions: ["Supply Chain Visibility","Fleet Management & Telematics","Warehouse Management Systems","Last-Mile Delivery Optimization","Freight Forwarding Solutions"]
-  },
-  {
-    title: "Real Estate",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Innovative property development, management, and proptech solutions.",
-    solutions: ["Property Management Software","Virtual Tours & AR/VR","Real Estate Marketplaces","Smart Building Management","Tenant Engagement Apps"]
-  },
-  {
-    title: "Renewable Energy",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Sustainable power generation through solar, wind, and green technologies.",
-    solutions: ["Energy Management Systems","Grid Modernization","Asset Performance Management","Renewable Energy Trading Platforms","Sustainability Reporting"]
-  },
-  {
-    title: "Other Emerging Businesses",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Supporting innovative startups and niche market ventures.",
-    solutions: ["MVP Development","Agile Product Management","Growth Hacking Strategies","Digital Transformation for SMBs","Niche Market Solutions"]
-  },
-  {
-    title: "Automotive",
-    filter: "core",
-    img: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=320&q=80",
-    cagr: null,
-    desc: "Driving innovation in vehicle manufacturing, electric mobility, and automotive services.",
-    solutions: ["Connected Vehicle Solutions","Smart Manufacturing & Industry 4.0","Supply Chain Optimization","Digital Dealership Experiences","EV Charging Infrastructure Management"]
-  }
-];
+const whatWeDoGroups = navigationItems.find((item) => item.label === "What We Do")?.children ?? [];
+const groupImages: Record<string, string> = {
+  NineXFold: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=320&q=80",
+  NineXDevOps: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=320&q=80",
+  NineXConnect: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=320&q=80",
+  NineXScale: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=320&q=80",
+};
+const ALL_DATA: ServiceCard[] = whatWeDoGroups.flatMap((group) =>
+  (group.children ?? []).map((service) => ({
+    title: service.label,
+    href: service.href,
+    filter: group.label,
+    img: groupImages[group.label] ?? groupImages.NineXFold,
+    desc: `Explore ${service.label} from ${group.label}.`,
+    solutions: (group.children ?? []).filter((related) => related.href !== service.href).slice(0, 3).map((related) => related.label),
+  }))
+);
 
 // ── Constants ──
 const CARD_WIDTH = 290;
 const GAP = 20;
-const VISIBLE_CARDS = 3;
 
 // ── Main Component ──
 const WhatWeDo: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [activeData, setActiveData] = useState<IndustryCard[]>(ALL_DATA);
+  const [activeData, setActiveData] = useState<ServiceCard[]>(ALL_DATA);
 
   // ── Drag state ──
   const [isDragging, setIsDragging] = useState(false);
@@ -162,10 +48,12 @@ const WhatWeDo: React.FC = () => {
   const dragStartX = useRef<number | null>(null);
   const dragOffsetRef = useRef(0);
   const touchStartY = useRef<number | null>(null);
+  const didDrag = useRef(false);
 
   // ── Responsive step (real card width + gap, measured from DOM) ──
   const trackRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(CARD_WIDTH + GAP);
+  const [visibleCards, setVisibleCards] = useState(1);
 
   // Filter data when filter changes
   useEffect(() => {
@@ -182,14 +70,18 @@ const WhatWeDo: React.FC = () => {
       const track = trackRef.current;
       if (!track) return;
       const first = track.querySelector('.card') as HTMLElement | null;
-      if (first) setStep(first.offsetWidth + GAP);
+      if (first) {
+        const cardStep = first.offsetWidth + GAP;
+        setStep(cardStep);
+        setVisibleCards(Math.max(1, Math.floor(((track.parentElement?.clientWidth || first.offsetWidth) + GAP) / cardStep)));
+      }
     };
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [activeData]);
 
-  const maxIndex = Math.max(0, activeData.length - VISIBLE_CARDS);
+  const maxIndex = Math.max(0, activeData.length - visibleCards);
   const offset = currentIndex * step;
 
   // Loop helper — wraps around so last → first and first → last
@@ -207,6 +99,7 @@ const WhatWeDo: React.FC = () => {
 
   // ── Shared drag logic (works for both mouse + touch) ──
   const beginDrag = (x: number) => {
+    didDrag.current = false;
     dragStartX.current = x;
     dragOffsetRef.current = 0;
     setDragOffset(0);
@@ -216,6 +109,7 @@ const WhatWeDo: React.FC = () => {
   const updateDrag = (x: number) => {
     if (dragStartX.current === null) return;
     const dx = x - dragStartX.current;
+    if (Math.abs(dx) > 5) didDrag.current = true;
     dragOffsetRef.current = dx;
     setDragOffset(dx);
   };
@@ -360,7 +254,8 @@ const WhatWeDo: React.FC = () => {
           min-height: 420px;
           position: relative;
           overflow: hidden;
-          cursor: default;
+          cursor: pointer;
+          text-decoration: none;
           transition: transform 0.22s ease;
         }
 
@@ -630,32 +525,15 @@ const WhatWeDo: React.FC = () => {
 
         {/* Filters */}
         <div className="wwd__filters">
-          <button 
-            className={activeFilter === 'all' ? 'active' : ''} 
-            onClick={() => setActiveFilter('all')}
-          >
-            All Industries
-          </button>
-          <button 
-            className={activeFilter === 'core' ? 'active' : ''} 
-            onClick={() => setActiveFilter('core')}
-          >
-            Core
-          </button>
-          <button 
-            className={activeFilter === 'hot' ? 'active' : ''} 
-            onClick={() => setActiveFilter('hot')}
-          >
-            Booming 2026
-          </button>
-          <span className="wwd__count-label">{activeData.length} industries</span>
+          <button className={activeFilter === 'all' ? 'active' : ''} onClick={() => setActiveFilter('all')}>All Services</button>
+          {whatWeDoGroups.map(group => <button key={group.label} className={activeFilter === group.label ? 'active' : ''} onClick={() => setActiveFilter(group.label)}>{group.label}</button>)}
+          <span className="wwd__count-label">{activeData.length} services</span>
         </div>
 
         {/* Carousel */}
         <div
           className={`wwd__outer${isDragging ? ' is-dragging' : ''}`}
           onMouseDown={(e) => {
-            e.preventDefault();
             beginDrag(e.clientX);
           }}
           onTouchStart={(e) => {
@@ -686,12 +564,12 @@ const WhatWeDo: React.FC = () => {
               transition: isDragging ? 'none' : undefined,
             }}
           >
-            {activeData.map((item, idx) => (
-              <div key={idx} className="card">
+            {activeData.map((item) => (
+              <Link key={item.href} href={item.href} className="card" onClick={(event) => { if (didDrag.current) { event.preventDefault(); didDrag.current = false; } }}>
                 <div className="card__top">
                   <div className="card__title">{item.title}</div>
-                  <span className={`card__tag ${item.filter === 'hot' ? 'tag--hot' : 'tag--core'}`}>
-                    {item.filter === 'hot' ? 'Booming 2026' : 'Core'}
+                  <span className="card__tag tag--core">
+                    {item.filter}
                   </span>
                 </div>
                 <div className="card__ring">
@@ -703,16 +581,13 @@ const WhatWeDo: React.FC = () => {
                     onDragStart={(e) => e.preventDefault()}
                   />
                 </div>
-                <div className="card__cagr">
-                  {item.cagr && <span>{item.cagr}</span>}
-                </div>
                 <p className="card__desc">{item.desc}</p>
                 <ul className="card__sols">
                   {item.solutions.map((solution, sidx) => (
                     <li key={sidx}>{solution}</li>
                   ))}
                 </ul>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
