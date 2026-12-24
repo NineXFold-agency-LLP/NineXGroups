@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ninex-group.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ninexgroup.co.in",
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   sitemapSize: 50000,
